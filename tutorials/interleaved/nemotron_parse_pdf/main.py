@@ -40,7 +40,8 @@ def main() -> None:
     )
     with server:
         args.inference_server_endpoint = server.endpoint
-        args.client_num_workers = args.client_num_workers or 4 * num_gpus
+        # This server takes longer per page than a tuned one, so a worker waits longer on a task's last pages.
+        args.client_num_workers = args.client_num_workers or 8 * num_gpus
         create_nemotron_parse_pdf_pipeline(args).run(RayDataExecutor())
 
 

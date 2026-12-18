@@ -312,7 +312,7 @@ def main() -> int:
     parser.add_argument(
         "--inference-server-client-workers-per-replica",
         type=int,
-        default=4,
+        default=8,
         help="Parallel HTTP client stage workers per inference-server replica",
     )
     parser.add_argument(
