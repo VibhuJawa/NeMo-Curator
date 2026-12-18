@@ -313,6 +313,13 @@ interleaved_cuda13 = [
     "nemo_curator[vllm]",
 ]
 
+# Decodes Nemotron-Parse 3.5 output for NemotronParsePDFReader. Not on PyPI, and
+# not part of `all`: the package also registers a vLLM plugin that rejects
+# Curator's vLLM version, so an environment that has it cannot run vLLM in-process.
+nemotron_parse = [
+    "nemotron-parse==3.5.0.post7",
+]
+
 # Synthetic Data Generation (SDG) Dependencies
 sdg_cpu = [
     "data-designer>=1.0.1",
@@ -408,6 +415,13 @@ override-dependencies = [
 ]
 
 
+# Curator uses only the package's output decoder; its model-serving pins
+# (transformers 5, vLLM 0.25 or later) conflict with Curator's.
+[[tool.uv.dependency-metadata]]
+name = "nemotron-parse"
+version = "3.5.0.post7"
+requires-dist = ["beautifulsoup4"]
+
 [[tool.uv.index]]
 name = "pypi"
 url = "https://pypi.org/simple"
@@ -424,6 +438,7 @@ url = "https://wheels.vllm.ai/0.22.0/cu130"
 explicit = true
 
 [tool.uv.sources]
+nemotron-parse = { git = "https://huggingface.co/nvidia/Nemotron-3.5-Parse", rev = "62cb1e4ba153d113ff64aaf2be6e068c377cf53c" }
 fastmss = { git = "https://github.com/popcornell/FastMSS.git", rev = "43cdb64fe9ffd2b1b844009ab8ad7eaf7cd1fd80" }
 torch = [
     { index = "pytorch", marker = "sys_platform == 'linux' and (platform_machine == 'x86_64' or platform_machine == 'aarch64')" },
