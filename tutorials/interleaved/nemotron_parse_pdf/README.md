@@ -61,6 +61,8 @@ at the token limit or a repetition stop is usually the model repeating itself; i
 
 Opt-in settings, measured on 1,000 PDFs (11,788 pages) against four GPUs:
 
+- `--max-page-size 1024 1024` renders smaller pages: 3.6x fewer prompt tokens, for about one point of word recall
+  against the PDFs' text layer (96.4% instead of 97.2% in one test). The default is the model card's maximum, 1664x2048.
 - `--sampling-params '{"repetition_detection": {"max_pattern_size": 128, "min_count": 200, "min_pattern_size": 8}}'`
   lets a vLLM server stop a page that is repeating itself instead of running to the token limit: 136 s instead of
   146 s, with the same number of parsed pages. Use it with a plain vLLM server; Dynamo rejects the field.
